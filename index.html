@@ -109,9 +109,11 @@
     <button id="send" type="submit" disabled>↵</button>
   </form>
 
-  <script src="./morph-engine.js"></script>
+  <script src="./morph-engine%20(1).js"></script>
   <script>
-    // Анимация цифрового дождя The Matrix
+    const FMW_URL = 'https://githubusercontent.com';
+
+    // Цифровой дождь The Matrix
     const canvas = document.getElementById('matrix-rain');
     const ctx = canvas.getContext('2d');
     const chars = 'アイウエオカキクケコサシスセソタチツテト0123456789MORPHFOMAI';
@@ -152,8 +154,8 @@
 
     async function loadWeights(force = false) {
       if (typeof MorphSystem === 'undefined') {
-        statusEl.textContent = 'Ошибка: morph-engine.js не найден';
-        console.error('MorphSystem is undefined! Проверь имя файла morph-engine.js в репозитории.');
+        statusEl.textContent = 'Ошибка: скрипт движка не найден';
+        console.error('MorphSystem is undefined!');
         return;
       }
       personaEl.value = MorphSystem.cfg.persona || 'partner';
@@ -163,8 +165,8 @@
         if (!force) await MorphSystem.initFromCache();
         if (!MorphSystem.ready || force) {
           progBox.style.display = 'flex';
-          statusEl.textContent = 'Скачивание .fmw...';
-          await MorphSystem.downloadFromGitHub('./1.Morph-messlite.fmw', (loaded, total) => {
+          statusEl.textContent = 'Скачивание .fmw из ветки Morph...';
+          await MorphSystem.downloadFromGitHub(FMW_URL, (loaded, total) => {
             const mb = (loaded / 1048576).toFixed(1);
             if (total) {
               const pct = Math.round((loaded / total) * 100);
