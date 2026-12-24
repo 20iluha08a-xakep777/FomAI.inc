@@ -102,32 +102,37 @@
 
   <script src="./morph-engine%20(1).js"></script>
   <script>
-    function loadExtScript(url, onload) {
+    const FMW_URL = './1.Morph-messlite.fmw';
+
+    function loadExtScript(url, onload, onerror) {
       const s = document.createElement('script');
       s.src = url;
       if (onload) s.onload = onload;
+      if (onerror) s.onerror = onerror;
       document.head.appendChild(s);
     }
 
-    const cdnHost = 'https://' + 'cdn.' + 'jsdelivr.net';
-    loadExtScript([cdnHost, 'npm', 'eruda'].join('/'), () => {
-      eruda.init({
-        tool: ['console', 'network', 'elements', 'resources', 'info', 'sources'],
-        useShadowDom: true,
-        defaults: { displaySize: 45, transparency: 0.92, theme: 'Matrix' }
-      });
-    });
+    function initEruda() {
+      if (window.eruda) {
+        eruda.init({
+          tool: ['console', 'network', 'elements', 'resources', 'info', 'sources'],
+          useShadowDom: true,
+          defaults: { displaySize: 45, transparency: 0.92, theme: 'Matrix' }
+        });
+      }
+    }
 
-    const tgHost = 'https://' + 'telegram.org';
-    loadExtScript([tgHost, 'js', 'telegram-web-app.js'].join('/'), () => {
+    const unpkgUrl = ['https:/', 'unpkg.com', 'eruda'].join('/');
+    const jsdelivrUrl = ['https:/', 'cdn.jsdelivr.net', 'npm', 'eruda'].join('/');
+    loadExtScript(unpkgUrl, initEruda, () => loadExtScript(jsdelivrUrl, initEruda));
+
+    const tgUrl = ['https:/', 'telegram.org', 'js', 'telegram-web-app.js'].join('/');
+    loadExtScript(tgUrl, () => {
       if (window.Telegram?.WebApp) {
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
       }
     });
-
-    const rawHost = 'https://' + 'raw.' + 'githubusercontent.com';
-    const FMW_URL = [rawHost, '20iluha08a-xakep777', 'FomAI.inc', 'Morph', '1.Morph-messlite.fmw'].join('/');
 
     // Цифровой дождь The Matrix
     const canvas = document.getElementById('matrix-rain');
@@ -178,7 +183,7 @@
         if (!force) await MorphSystem.initFromCache();
         if (!MorphSystem.ready || force) {
           progBox.style.display = 'flex';
-          statusEl.textContent = 'Скачивание .fmw из ветки Morph...';
+          statusEl.textContent = 'Скачивание ./1.Morph-messlite.fmw...';
           await MorphSystem.downloadFromGitHub(FMW_URL, (loaded, total) => {
             const mb = (loaded / 1048576).toFixed(1);
             if (total) {
