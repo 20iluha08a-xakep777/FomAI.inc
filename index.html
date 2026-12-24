@@ -4,15 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>1.Morph-messlite // MATRIX</title>
-  <script src="https://jsdelivr.net"></script>
-  <script>
-    eruda.init({
-      tool: ['console', 'network', 'elements', 'resources', 'info', 'sources'],
-      useShadowDom: true,
-      defaults: { displaySize: 45, transparency: 0.92, theme: 'Matrix' }
-    });
-  </script>
-  <script src="https://telegram.org"></script>
   <style>
     :root {
       --bg: #030a05;
@@ -111,7 +102,32 @@
 
   <script src="./morph-engine%20(1).js"></script>
   <script>
-    const FMW_URL = 'https://githubusercontent.com';
+    function loadExtScript(url, onload) {
+      const s = document.createElement('script');
+      s.src = url;
+      if (onload) s.onload = onload;
+      document.head.appendChild(s);
+    }
+
+    const cdnHost = 'https://' + 'cdn.' + 'jsdelivr.net';
+    loadExtScript([cdnHost, 'npm', 'eruda'].join('/'), () => {
+      eruda.init({
+        tool: ['console', 'network', 'elements', 'resources', 'info', 'sources'],
+        useShadowDom: true,
+        defaults: { displaySize: 45, transparency: 0.92, theme: 'Matrix' }
+      });
+    });
+
+    const tgHost = 'https://' + 'telegram.org';
+    loadExtScript([tgHost, 'js', 'telegram-web-app.js'].join('/'), () => {
+      if (window.Telegram?.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    });
+
+    const rawHost = 'https://' + 'raw.' + 'githubusercontent.com';
+    const FMW_URL = [rawHost, '20iluha08a-xakep777', 'FomAI.inc', 'Morph', '1.Morph-messlite.fmw'].join('/');
 
     // Цифровой дождь The Matrix
     const canvas = document.getElementById('matrix-rain');
@@ -137,9 +153,6 @@
         drops[i]++;
       });
     }, 45);
-
-    const tg = window.Telegram?.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
 
     const statusEl = document.getElementById('status');
     const progBox = document.getElementById('progress-box');
